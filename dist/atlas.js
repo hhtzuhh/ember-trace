@@ -68,7 +68,7 @@ const ui = (en, zh) => document.documentElement.lang === 'en' ? en : zh;
     }
     const title = isUniverse ? ui("The Human Comedy", '人間喜劇・全部宇宙') : works.get(activeWork())?.label;
     if (title) {
-      document.title = isUniverse ? "The Human Comedy Explorer" : title + ui(" · The Human Comedy Explorer", " · 文學星圖");
+      document.title = title + " · ember-trace";
       document.querySelector('.worktitle h1').textContent = title;
     }
   }

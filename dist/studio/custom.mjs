@@ -61,7 +61,7 @@ export async function loadCustomUniverse(){
   $('customLink').setAttribute('aria-current','page');
   window.addEventListener('pageshow',e=>{if(e.persisted)location.reload();});
   if(!chosen){
-    document.title='Custom universes · Ember Atlas';title.textContent='Custom universes';
+    document.title='Custom universes · ember-trace';title.textContent='Custom universes';
     picker.hidden=true;$('universe').hidden=true;document.querySelector('footer').hidden=true;
     document.querySelector('.searchbox').hidden=true;document.querySelector('.readertools').hidden=true;
     const empty=make('p','No saved universes in this browser. '),link=make('a','Scan a text');
@@ -74,7 +74,7 @@ export async function loadCustomUniverse(){
   }
   await prepareUniverse(chosen.id);
   const [book,hits,receipts]=await Promise.all([read('books',chosen.id),read('cache',chosen.id,true),read('receipts',chosen.id,true)]);
-  title.textContent=book.title;document.title=book.title+' · Ember Atlas';
+  title.textContent=book.title;document.title=book.title+' · ember-trace';
   const url=new URL(location.href);url.searchParams.set('universe',book.id);history.replaceState(null,'',url);
   sessionStorage.setItem('lastCustomUniverse',book.id);
   const add=make('a','Add text');add.id='addText';add.className='report-link';add.href=universeLink('library',book.id);picker.after(add);
