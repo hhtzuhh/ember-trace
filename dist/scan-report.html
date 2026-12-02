@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101016"><title>Scan usage by work · The Human Comedy Explorer</title>
+<link rel="stylesheet" href="atlas.css"><link rel="stylesheet" href="scan-report.css"><script defer src="scan-report.js"></script></head>
+<body><header class="mast"><a class="brand" href="/"><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="currentColor" d="M18 1l3.3 12.9L32 6l-7.9 10.7L36 18l-12.9 3.3L30 31l-10.3-7.5L18 35l-3.3-12.9L4 30l7.9-10.7L0 18l12.9-3.3L6 5l10.3 7.5z"/></svg>Ember <i>Atlas</i></a>
+<nav class="books" aria-label="Main navigation"><a href="index.html?work=all" id="universeLink" aria-label="The complete Human Comedy universe">Balzac universe</a><a href="/custom.html">Custom universes</a><a href="/library.html">Scan text</a><a href="scan-report.html" aria-current="page">Scan report</a></nav>
+<details class="readertools report-menu"><summary>Reading tools</summary><div class="popover menu"><a href="index.html#sources">Sources and scan records</a></div></details></header>
+<main class="report">
+  <div class="heading"><p class="path"><a href="index.html#sources">Sources and scan records</a> / Usage</p>
+    <h1>Scan usage by work</h1><p>Tokens, estimated cost and processing time for the English editions of Balzac’s <i>Human Comedy</i>.</p></div>
+  <p id="status" role="status">Loading scan records…</p>
+  <div id="content" hidden>
+    <dl id="overview" class="overview"></dl>
+    <section class="comparison" aria-labelledby="rank-title"><div><h2 id="rank-title">Largest scans</h2><p>The five works with the most recorded tokens.</p>
+    <p class="legend"><span>Input</span><span>Output</span></p></div><ol id="ranking"></ol></section>
+    <section class="ledger" aria-labelledby="ledger-title"><div class="tools"><h2 id="ledger-title">All works</h2>
+      <label>Find a work<input type="search" id="query" placeholder="Search by title"></label>
+      <label>Order by<select id="order"><option value="total">Total tokens</option><option value="input">Input tokens</option><option value="output">Output tokens</option><option value="usd">Estimated cost</option><option value="seconds">Request time</option><option value="title">Title A–Z</option></select></label>
+      <button id="download" type="button">Download CSV</button></div>
+      <p id="matches-count" aria-live="polite"></p>
+      <div class="table-wrap" role="region" aria-label="Usage by work" tabindex="0"><table><thead><tr><th scope="col">Work</th><th scope="col">Input tokens</th><th scope="col">Output tokens</th><th scope="col">Total tokens</th><th scope="col">Est. USD</th><th scope="col">Request time</th><th scope="col">Calls</th></tr></thead><tbody id="rows"></tbody></table></div>
+    </section>
+    <section class="notes"><h2>How to read the figures</h2><p>Input counts the instructions and text Ember read, including cached tokens. Output includes reasoning and the returned extraction. Total tokens add input and output once.</p>
+      <p>Each work includes its recorded extraction attempts and retries. The Vicar of Tours also includes its evidence audit. César Birotteau includes the pilot calls later reused for its full scan.</p>
+      <p>Request time adds the measured duration of each call. Calls can run in parallel. USD figures are estimates based on recorded usage. <span id="pricing"></span></p>
+      <p id="missing"></p></section>
+    <section class="notes"><h2>Cross-work identity checks</h2><p id="identity"></p></section>
+  </div>
+</main></body></html>

@@ -1,0 +1,42 @@
+/* Typography for bilingual citations in The Vicar of Tours. */
+#evidence [lang=en]{overflow-wrap:break-word}
+#evidence blockquote[lang=en]{font-size:16px;line-height:1.45}
+#evidence small.record-meta{display:block;margin:6px 0}
+#evidence .neighbor-row{display:flex;flex-wrap:wrap;gap:4px;align-items:baseline}
+#evidence .neighbor-row>button:first-child{padding-left:0;text-align:left;background:transparent;border:0;color:#e2daf0}
+#evidence .neighbor-row>button:not(:first-child){font-size:10px;padding:3px 6px}
+#book-request{display:block;width:100%;margin:6px 0 12px}
+#collectionBooks{display:inline-flex;align-items:center;gap:5px;padding:0;border:0;color:inherit;background:none;letter-spacing:inherit;font:inherit;cursor:pointer}
+#collectionBooks [data-icon]{width:12px;height:12px}
+.work-links{display:flex;flex-wrap:wrap;gap:7px}
+.work-links a{color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:5px 10px;text-decoration:none}
+.work-links a[aria-current]{color:var(--text);border-color:var(--accent)}
+#workFilters{display:flex;flex-direction:column;gap:4px;max-height:32svh;overflow:auto}
+.work-filter-row{display:flex;align-items:center;min-width:0}
+.work-filter{display:flex;align-items:center;justify-content:flex-start;gap:8px;flex:1;min-width:0;padding:6px 8px;text-align:left;font-size:12px;background:none;border:1px solid transparent}
+.work-filter[aria-pressed=true]{border-color:#5b516d;background:#302939}
+.work-filter small{font:10px var(--mono);color:var(--muted);margin-left:auto}
+.book-entry{border-radius:4px;width:23px;text-align:center;font-size:13px;color:var(--muted)}
+.book-entry:hover{background:#302939}
+.work-tags{display:flex;flex-wrap:wrap;gap:5px;margin:5px 0 10px}
+.work-tags span{display:inline-flex;align-items:center;gap:6px;padding:2px 6px;border:1px solid var(--line);border-radius:4px;font-size:10px;color:var(--text)}
+body[data-work=all] .type-row .dot{display:none}
+body[data-work=all] #layers .panel-body{display:flex;flex-direction:column}
+body[data-work=all] #workSection{order:-3}
+body[data-work=all] .index-section{order:-2;border-bottom:1px solid var(--line)}
+body[data-work=all] .index-person{padding:5px 0}
+
+body[data-work=all] #detailHead .node-type{color:var(--muted)}
+body[data-work=all] #sceneKey{max-width:34ch}
+@media(max-width:760px){body[data-work=all] #sceneKey{max-width:22ch;letter-spacing:0}}
+
+.bridge-toggle{display:flex;gap:7px;align-items:center;font-size:11px;color:#c1bacb;margin-top:11px;cursor:pointer}
+.bridge-toggle input{accent-color:var(--accent);margin:0}
+#workEntries{padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+body[data-work=all] #sceneKey{display:flex;align-items:flex-start;flex-direction:column;gap:3px;letter-spacing:0}
+.work-key{display:inline-flex;align-items:center;gap:5px}
+.work-key .dot{width:6px;height:6px}
+.report-link{display:inline-block;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+
+.kicker #project{max-width:min(48vw,32rem);padding:3px 6px;font:inherit;letter-spacing:normal}
+.kicker #addText{letter-spacing:normal;white-space:nowrap}

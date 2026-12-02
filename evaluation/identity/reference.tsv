@@ -1,0 +1,31 @@
+case	expected	basis
+I01	different	Son and father share the title.
+I02	insufficient	Two announcements by footmen.
+I03	same	Named Paris perfumer and merchant.
+I04	insufficient	Only one servant is given a first name here.
+I05	different	Marquis and marquise.
+I06	same	Paris attorney and his practice.
+I07	different	Sister and brother.
+I08	different	Daughter and father.
+I09	same	The Nucingen conversation recalls the boarding house and Bianchon.
+I10	same	The former duchess takes the title of princess.
+I11	same	The banker's wife connected with Rastignac.
+I12	different	The paragraph distinguishes the woman from Henri.
+I13	same	The texts trace the acquired maternal name.
+I14	insufficient	Carriage drivers in different episodes.
+I15	insufficient	Carrying different letters is compatible with either answer.
+I16	same	César's clerical brother in Tours.
+I17	different	Duke and duchess.
+I18	different	Cleric and his brother the perfumer.
+I19	insufficient	Table service supplies no discriminating personal detail.
+I20	same	The vicomtesse's retreat follows the Paris episode.
+I21	insufficient	The mistresses can be identified but this does not identify the maids.
+I22	insufficient	Legal errands establish a profession.
+I23	insufficient	Different trips alone cannot decide identity.
+I24	same	Henri in the overlapping Paris circle of the Thirteen.
+I25	different	Son and mother.
+I26	different	Father and daughter.
+I27	different	Banker and his wife.
+I28	same	Named medical student and hospital career.
+I29	insufficient	Illness in one account gives no bridge to the other.
+I30	insufficient	Occupational mentions without a distinctive personal link.

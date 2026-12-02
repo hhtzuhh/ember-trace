@@ -1,0 +1,31 @@
+case	work_a	chapter_a	pid_a	focus_a	work_b	chapter_b	pid_b	focus_b
+I01	pg1389	1	P002	young Comte de Restaud	pg1237	1	P438	Comte de Restaud
+I02	pg1294	1	P131	A footman	pg1369	2	P028	A footman
+I03	pg1680	1	P019	Monsieur Cesar Birotteau	cesar	1	P001	Monsieur Cesar Birotteau
+I04	pg1237	1	P394	Jacques	pg1481	8	P109	a footman
+I05	pg1373	1	P001	Marquis de Listomere	pg1357	1	P031	Marquise de Listomere
+I06	pg1954	1	P002	Maitre Derville	pg1389	1	P004	Derville
+I07	lost-illusions	1	P301	Mlle. Laure de Rastignac	pg1237	1	P023	Eugene de Rastignac
+I08	lost-illusions	4	P1233	Mlle. Popinot	pg1856	1	P069	M. Anselme Popinot
+I09	pg1294	1	P013	Rastignac	pg1237	1	P023	Eugene de Rastignac
+I10	pg1344	1	P002	Princesse de Cadignan	pg1482	25	P040	Diane de Maufrigneuse
+I11	pg1237	1	P474	Mme. Delphine de Nucingen	pg1294	1	P051	Delphine de Nucingen
+I12	pg1659	1	P016	Madame de Marsay	pg1649	3	P006	Henri de Marsay
+I13	lost-illusions	1	P241	Lucien de Rubempré	pg1660	1	P031	Lucien de Rubempre
+I14	lost-illusions	4	P555	the postilion	pg1649	5	P075	the postilion
+I15	lost-illusions	4	P689	a messenger	pg1237	1	P1262	A messenger
+I16	vicar	1	P001	Abbe Birotteau	cesar	2	P002	Francois Birotteau
+I17	pg469	1	P120	Duc de Langeais	pg1237	1	P093	Duchesse de Langeais
+I18	vicar	1	P001	Abbe Birotteau	pg1680	1	P019	Monsieur Cesar Birotteau
+I19	lost-illusions	2	P458	the waiter	pg1660	1	P729	the waiter
+I20	pg1729	1	P037	Vicomtesse de Beauseant	pg1237	1	P086	Vicomtesse de Beauseant
+I21	pg1344	2	P020	Her maid	pg1369	2	P083	her maid
+I22	pg1410	1	P325	a bailiff	pg1660	1	P1073	a bailiff
+I23	pg1237	1	P368	a coachman	pg1357	1	P052	the coachman
+I24	pg1659	1	P016	Henri de Marsay	pg1649	3	P006	Henri de Marsay
+I25	pg1344	1	P008	Duc Georges de Maufrigneuse	pg1482	25	P040	Diane de Maufrigneuse
+I26	pg1660	3	P190	Comte de Granville	pg1481	1	P006	Marie Eugenie de Granville
+I27	pg1294	1	P342	Baron de Nucingen	pg1237	1	P509	Delphine de Nucingen
+I28	pg1237	1	P239	Horace Bianchon	lost-illusions	2	P335	Horace Bianchon
+I29	pg1220	1	P026	a priest	pg1237	1	P1811	a priest
+I30	lost-illusions	2	P174	the porter	pg1237	1	P547	the porter

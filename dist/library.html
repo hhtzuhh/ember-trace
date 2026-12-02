@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101116"><title>Scan text · Ember Atlas</title>
+  <link rel="stylesheet" href="/atlas.css"><link rel="stylesheet" href="/studio/library.css">
+  <script type="module" src="/studio/library.mjs"></script>
+</head>
+<body>
+<header class="mast"><a class="brand" href="/"><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="currentColor" d="M18 1l3.3 12.9L32 6l-7.9 10.7L36 18l-12.9 3.3L30 31l-10.3-7.5L18 35l-3.3-12.9L4 30l7.9-10.7L0 18l12.9-3.3L6 5l10.3 7.5z"/></svg>Ember <i>Atlas</i></a>
+<nav class="books" aria-label="Main navigation"><a href="index.html?work=all" aria-label="The complete Human Comedy universe">Balzac universe</a><a href="/custom.html">Custom universes</a><a href="/library.html" aria-current="page">Scan text</a><a href="scan-report.html">Scan report</a></nav></header>
+<main class="library">
+  <div class="lead"><h1>Scan text</h1><p>Create a universe or add chapters to one you’ve already started.</p></div>
+  <div class="desk">
+    <section class="paper">
+      <div class="head"><h2>Import text</h2><label class="project">Destination universe <select id="project"><option value="">New universe</option></select></label></div>
+      <p id="destinationNote"></p>
+      <fieldset id="inputs">
+        <label class="formField">Universe name<input id="title" maxlength="160" placeholder="Name your universe"></label>
+        <label class="formField">Collection <span>(optional)</span><input id="collection" maxlength="160" placeholder="Collection or series name"></label>
+        <label class="drop" id="drop"><b>Choose a file or drop it here</b><small>TXT or Markdown</small><input id="file" type="file" accept=".txt,.md,.markdown,text/plain,text/markdown"></label>
+        <label class="formField">Or paste your text<textarea id="text" rows="5" placeholder="Chapter 1&#10;&#10;Paste a passage here…"></textarea></label>
+        <small>Use a Markdown heading (# Chapter title) to mark a chapter break.</small>
+        <div class="actions"><button id="preview" class="primary">Preview chapters</button><button id="resume" hidden>Resume saved scan</button></div>
+      </fieldset>
+    </section>
+    <aside class="examples"><h2>Explore an example</h2><a href="/index.html?work=all" class="work"><img src="/studio/balzac.jpg" alt=""><div><small>Honoré de Balzac</small><h3>The Human Comedy</h3></div></a></aside>
+  </div>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <section class="paper" id="review" hidden>
+    <div class="head"><h2>Review chapters</h2><span id="summary"></span></div>
+    <div id="chapters"></div><p id="estimate"></p>
+    <div class="scanTools">
+      <label class="formField">Meta API key<input type="password" autocomplete="off" spellcheck="false" id="key"></label>
+      <label class="formField">Parallel requests<select id="workers"><option>1</option><option>2</option><option selected>4</option><option>8</option></select></label>
+      <button id="scan" class="primary">Scan chapters</button><button id="pause" hidden>Pause scan</button>
+    </div>
+    <small>Scanning sends the selected text to Meta and bills your API account. Your key is used for this scan only. This browser saves your text and progress so you can resume later.</small>
+  </section>
+  <a id="viewUniverse" class="action-link" hidden>Open universe</a>
+</main>
+</body></html>

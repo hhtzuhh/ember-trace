@@ -1,0 +1,110 @@
+{
+  "schema": "interactions.v1",
+  "model": "muse-ember-1.0",
+  "paragraphs": {
+    "III·P085": "All Tours was soon aware that Madame la Baronne de Listomere, widow of a lieutenant-general, had invited the Abbe Birotteau, vicar of Saint-Gatien, to stay at her house. That act, which many persons questioned, presented the matter sharply and divided the town into parties, especially after Mademoiselle Salomon spoke openly of a fraud and a lawsuit. With the subtle vanity which is common to old maids, and the fanatic self-love which characterizes them, Mademoiselle Gamard was deeply wounded by the course taken by Madame de Listomere. The baroness was a woman of high rank, elegant in her habits and ways, whose good taste, courteous manners, and true piety could not be gainsaid. By receiving Birotteau as her guest she gave a formal denial to all Mademoiselle Gamard’s assertions, and indirectly censured her conduct by maintaining the vicar’s cause against his former landlady.",
+    "IV·P017": "The next day after breakfast the baroness took the vicar aside and said to him, not without visible embarrassment:—",
+    "IV·P018": "“My dear Monsieur Birotteau, you will think what I am about to ask of you very unjust and very inconsistent; but it is necessary, both for you and for us, that your lawsuit with Mademoiselle Gamard be withdrawn by resigning your claims, and also that you should leave my house.”"
+  },
+  "interactions": [
+    {
+      "actor": "利斯托梅爾夫人",
+      "target": "比羅托",
+      "action": "邀請留宿",
+      "object": "她的房子",
+      "mode": "action",
+      "effect": "enables",
+      "attributed_to": null,
+      "paragraph_id": "III·P085",
+      "quote": "had invited the Abbe Birotteau, vicar of Saint-Gatien, to stay at her house",
+      "id": "669428533a4c9a7c/1"
+    },
+    {
+      "actor": "Salomon小姐",
+      "target": null,
+      "action": "公開談論詐欺與訴訟",
+      "object": "詐欺與訴訟",
+      "mode": "claim",
+      "effect": "unclear",
+      "attributed_to": "Salomon小姐",
+      "paragraph_id": "III·P085",
+      "quote": "Mademoiselle Salomon spoke openly of a fraud and a lawsuit",
+      "id": "669428533a4c9a7c/2"
+    },
+    {
+      "actor": "利斯托梅爾夫人",
+      "target": "加瑪爾小姐",
+      "action": "否認其主張",
+      "object": "加瑪爾小姐的主張",
+      "mode": "action",
+      "effect": "unclear",
+      "attributed_to": null,
+      "paragraph_id": "III·P085",
+      "quote": "By receiving Birotteau as her guest she gave a formal denial to all Mademoiselle Gamard’s assertions",
+      "id": "669428533a4c9a7c/3"
+    },
+    {
+      "actor": "利斯托梅爾夫人",
+      "target": "加瑪爾小姐",
+      "action": "間接譴責其行為並支持比羅托",
+      "object": "比羅托的事業",
+      "mode": "action",
+      "effect": "unclear",
+      "attributed_to": null,
+      "paragraph_id": "III·P085",
+      "quote": "indirectly censured her conduct by maintaining the vicar’s cause against his former landlady",
+      "id": "669428533a4c9a7c/4"
+    },
+    {
+      "actor": "利斯托梅爾夫人",
+      "target": "比羅托",
+      "action": "要求撤回訴訟",
+      "object": "與加瑪爾小姐的訴訟及權利主張",
+      "mode": "request",
+      "effect": "constrains",
+      "attributed_to": "利斯托梅爾夫人",
+      "paragraph_id": "IV·P018",
+      "quote": "that your lawsuit with Mademoiselle Gamard be withdrawn by resigning your claims",
+      "id": "669428533a4c9a7c/5"
+    },
+    {
+      "actor": "利斯托梅爾夫人",
+      "target": "比羅托",
+      "action": "要求離開房子",
+      "object": "她的房子",
+      "mode": "request",
+      "effect": "constrains",
+      "attributed_to": "利斯托梅爾夫人",
+      "paragraph_id": "IV·P018",
+      "quote": "that you should leave my house",
+      "id": "669428533a4c9a7c/6"
+    }
+  ],
+  "runs": [
+    {
+      "response_id": "resp_6b103a09241379a996d2497b",
+      "usage": {
+        "input_tokens": 746,
+        "input_tokens_details": {
+          "cached_tokens": 0
+        },
+        "output_tokens": 1997,
+        "output_tokens_details": {
+          "reasoning_tokens": 1522
+        },
+        "total_tokens": 2743
+      },
+      "sent_at": "2026-12-02T15:32:20.936318+00:00",
+      "received_at": "2026-12-02T15:32:26.350765+00:00",
+      "seconds": 5.414,
+      "key": "669428533a4c9a7c9afe064e255fd8f9ad259f97ffc15dbab4290b9bafd3aba8",
+      "target": [
+        "III·P085",
+        "IV·P017",
+        "IV·P018"
+      ],
+      "prompt": "Extract evidence-backed interpersonal interactions in TARGET only. CONTEXT and ALIASES are for reference resolution only. Do not import facts from memory. Use short Traditional Chinese for descriptions, and the supplied canonical names or the text's own names for people. Return JSON {\"interactions\":[...]}.\nAn interaction is one directed proposition. Use these keys:\nactor: the person or group acting, requesting, intending or claiming; target: the affected person or group, or the person an intention is about. Use null for an unresolved or genuinely absent participant. An addressee of speech can differ from the goal of a stated intention.\naction: a short open-vocabulary description; object: the resource, topic or object at stake (string or null); mode: action (including actual provision of an invitation or access), intention (a stated desire, allegiance or conditional plan), request (asked of a target, not necessarily carried out), or claim (speaker's other assertion). If a speech act reveals a distinct intention, represent the intention separately.\neffect: enables, constrains or unclear, from the target's perspective in that specific interaction. A resource actually granted can enable; a demand can constrain if obeyed. Do not infer emotions, alliances, outcomes or global moral ratings. Intentions to reach someone do not in themselves help that person.\nattributed_to: named source of the statement, or null for narrated conduct. paragraph_id: one TARGET id. quote: a short, exact contiguous substring from that paragraph with enough detail to check the action. Preserve original punctuation. Resolve pronouns with earlier supplied text, never with later paragraphs. Preserve separate requests with different objects. Skip generic commentary. Empty list is valid.\nALIASES\n{\"Abbe Birotteau\":\"比羅托\",\"Birotteau\":\"比羅托\",\"Madame de Listomere\":\"利斯托梅爾夫人\",\"Madame la Baronne de Listomere\":\"利斯托梅爾夫人\",\"Mademoiselle Gamard\":\"加瑪爾小姐\",\"Monsieur Birotteau\":\"比羅托\"}\nCONTEXT\n{}\nTARGET\n{\"III·P085\":\"All Tours was soon aware that Madame la Baronne de Listomere, widow of a lieutenant-general, had invited the Abbe Birotteau, vicar of Saint-Gatien, to stay at her house. That act, which many persons questioned, presented the matter sharply and divided the town into parties, especially after Mademoiselle Salomon spoke openly of a fraud and a lawsuit. With the subtle vanity which is common to old maids, and the fanatic self-love which characterizes them, Mademoiselle Gamard was deeply wounded by the course taken by Madame de Listomere. The baroness was a woman of high rank, elegant in her habits and ways, whose good taste, courteous manners, and true piety could not be gainsaid. By receiving Birotteau as her guest she gave a formal denial to all Mademoiselle Gamard’s assertions, and indirectly censured her conduct by maintaining the vicar’s cause against his former landlady.\",\"IV·P017\":\"The next day after breakfast the baroness took the vicar aside and said to him, not without visible embarrassment:—\",\"IV·P018\":\"“My dear Monsieur Birotteau, you will think what I am about to ask of you very unjust and very inconsistent; but it is necessary, both for you and for us, that your lawsuit with Mademoiselle Gamard be withdrawn by resigning your claims, and also that you should leave my house.”\"}",
+      "cached": false
+    }
+  ]
+}

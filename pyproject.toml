@@ -1,0 +1,12 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ember-atlas"
+version = "0.1.0"
+description = "Extract evidence-backed narrative interactions and query them offline"
+requires-python = ">=3.9"
+
+[tool.setuptools]
+packages = ["ember_atlas"]
