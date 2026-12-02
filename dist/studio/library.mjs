@@ -1,11 +1,12 @@
 import {MODEL,OUTPUT,RETRY_OUTPUT,sections,batches,fingerprint} from './scan.mjs';
 
-import {$,make,countLabel,amount,notify,read,save,listUniverses,universeLink} from './storage.mjs';
+import {$,make,countLabel,amount,notify,read,save,prepareUniverse,listUniverses,universeLink} from './storage.mjs';
 
 let book,cache=new Map(),plan=[],busy=false,stop=false,setup=false;
 const saved=()=>Boolean(book?.revision);
 const busyInputs=()=>{for(const id of ['inputs','project','scan','workers','key'])$(id).disabled=busy||setup;};
 async function loadBook(id=''){
+  await prepareUniverse(id);
   book=id?await read('books',id):null;
   if(id&&!book)throw Error('The selected universe is unavailable in this browser.');
   book??={id:crypto.randomUUID(),title:'',collection:'',chapters:[],revision:0};

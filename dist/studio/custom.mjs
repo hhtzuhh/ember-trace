@@ -1,4 +1,4 @@
-import {$,make,countLabel,read,listUniverses,universeLink} from './storage.mjs';
+import {$,make,countLabel,read,prepareUniverse,listUniverses,universeLink} from './storage.mjs';
 
 // Earlier versions saved localized receipt messages in the same browser database.
 function receiptStatus(status) {
@@ -72,6 +72,7 @@ export async function loadCustomUniverse(){
   if(requested&&!list.some(u=>u.id===requested)){
     $('notice').hidden=false;$('notice').textContent='The requested universe is unavailable in this browser. Showing '+chosen.label+'.';
   }
+  await prepareUniverse(chosen.id);
   const [book,hits,receipts]=await Promise.all([read('books',chosen.id),read('cache',chosen.id,true),read('receipts',chosen.id,true)]);
   title.textContent=book.title;document.title=book.title+' · Ember Atlas';
   const url=new URL(location.href);url.searchParams.set('universe',book.id);history.replaceState(null,'',url);

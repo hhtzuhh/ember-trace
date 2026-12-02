@@ -28,13 +28,44 @@ export function save(entries){
   });
 }
 
+
+// The example keeps the original scan ID so earlier browser copies, including edits,
+// take precedence. Install its book, batch cache and receipts in one transaction.
+const aliceExample = {id: '23830cb9-a803-4c1e-80c7-d63dfeb9ea22', label: 'Alice’s Adventures in Wonderland'};
+
+export async function prepareUniverse(id) {
+  if (id !== aliceExample.id || await read('books', id)) return;
+  const response = await fetch(new URL('./alice-universe.json', import.meta.url));
+  if (!response.ok) throw new Error('Could not load the saved Alice scan. Reload to try again.');
+  const {book, hits, receipts} = await response.json();
+  if (book.id !== id) throw new Error('The saved Alice scan has an unexpected ID.');
+
+  await new Promise((resolve, reject) => {
+    const tx = db.transaction(['books', 'cache', 'receipts'], 'readwrite');
+    tx.oncomplete = resolve;
+    tx.onabort = () => reject(tx.error || new Error('Could not save the Alice scan.'));
+    const books = tx.objectStore('books');
+    const existing = books.getKey(id);
+    existing.onsuccess = () => {
+      if (existing.result !== undefined) return;
+      books.add(book);
+      for (const hit of hits) tx.objectStore('cache').add(hit);
+      for (const receipt of receipts) tx.objectStore('receipts').add(receipt);
+    };
+  });
+}
+
 export function listUniverses() {
   return new Promise((resolve,reject)=>{
     const result=[];
     const cursor=db.transaction('books').objectStore('books').openCursor();
     cursor.onsuccess=()=>{
       const item=cursor.result;
-      if(!item){resolve(result.sort((a,b)=>a.label.localeCompare(b.label)));return;}
+      if(!item){
+        if(!result.some(u=>u.id===aliceExample.id))result.push(aliceExample);
+        resolve(result.sort((a,b)=>a.label.localeCompare(b.label)));
+        return;
+      }
       const {id,collection,title}=item.value;
       result.push({id,label:[collection,title].filter(Boolean).join(' / ')});
       item.continue();
