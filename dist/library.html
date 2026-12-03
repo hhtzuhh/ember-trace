@@ -31,11 +31,10 @@
     <div class="head"><h2>Review chapters</h2><span id="summary"></span></div>
     <div id="chapters"></div><p id="estimate"></p>
     <div class="scanTools">
-      <label class="formField">Meta API key<input type="password" autocomplete="off" spellcheck="false" id="key"></label>
       <label class="formField">Parallel requests<select id="workers"><option>1</option><option>2</option><option selected>4</option><option>8</option></select></label>
       <button id="scan" class="primary">Scan chapters</button><button id="pause" hidden>Pause scan</button>
     </div>
-    <small>Scanning sends the selected text to Meta and bills your API account. Your key is used for this scan only. This browser saves your text and progress so you can resume later.</small>
+    <small>Your local server sends the selected text to Meta. New requests are billed to the account configured on that server. This browser saves your text and progress so you can resume later.</small>
   </section>
   <a id="viewUniverse" class="action-link" hidden>Open universe</a>
 </main>

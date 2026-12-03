@@ -4,7 +4,7 @@ import {$,make,countLabel,amount,notify,read,save,prepareUniverse,listUniverses,
 
 let book,cache=new Map(),plan=[],busy=false,stop=false,setup=false;
 const saved=()=>Boolean(book?.revision);
-const busyInputs=()=>{for(const id of ['inputs','project','scan','workers','key'])$(id).disabled=busy||setup;};
+const busyInputs=()=>{for(const id of ['inputs','project','scan','workers'])$(id).disabled=busy||setup;};
 async function loadBook(id=''){
   await prepareUniverse(id);
   book=id?await read('books',id):null;
@@ -13,7 +13,7 @@ async function loadBook(id=''){
   const list=await listUniverses();
   $('project').replaceChildren(new Option('New universe',''),...list.map(b=>new Option(b.label,b.id)));
   $('project').value=saved()?book.id:'';
-  $('title').value=book.title;$('collection').value=book.collection;$('key').value='';
+  $('title').value=book.title;$('collection').value=book.collection;
   cache=new Map((await read('cache',book.id,true)).map(r=>[r.hash,r]));
   plan=[];
   $('review').hidden=true;$('resume').hidden=!saved();notify('');showDestination();
@@ -100,11 +100,10 @@ function handle(fn){Promise.resolve().then(fn).catch(e=>notify(e.message||'The o
 
 async function run(){
   if(busy||setup)return;
-  const chosen=plan.filter(c=>c.selected),key=$('key').value.trim();
+  const chosen=plan.filter(c=>c.selected);
   if(!chosen.length||chosen.some(c=>!c.title)||new Set(chosen.map(c=>c.id)).size!==chosen.length)throw Error('Select at least one chapter, name each one and choose a different destination for each update.');
-  if(selectedTasks().length&&!key){$('key').focus();throw Error('Enter your Meta API key to scan these chapters.');}
   if(!navigator.locks)throw Error('Open this page in a browser with Web Locks support to scan.');
-  busy=true;stop=false;busyInputs();$('key').value='';$('pause').hidden=false;$('pause').disabled=false;
+  busy=true;stop=false;busyInputs();$('pause').hidden=false;$('pause').disabled=false;
   for(const c of $('chapters').querySelectorAll('input,select'))c.disabled=true;
   try{
     await navigator.locks.request('ember-scan-'+book.id,{ifAvailable:true},async lock=>{
@@ -133,7 +132,7 @@ async function run(){
             notify(locations[0].title+' · Scanning batch '+locations[0].batch+' ('+done+' of '+todo+' complete)');
             let status=0,payload={};
             try{
-              const resp=await fetch('/api/scan',{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json','X-Ember-Key':key},
+              const resp=await fetch('/api/scan',{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json'},
                 body:JSON.stringify({target:task.target,context:task.context,extendedOutput})});
               status=resp.status;payload=await resp.json();
               if(!resp.ok||!Array.isArray(payload.rows))throw Error(payload.error||'The service could not scan this batch.');

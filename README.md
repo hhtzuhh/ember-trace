@@ -30,6 +30,8 @@ Open [Alice’s Adventures in Wonderland](http://127.0.0.1:8127/custom.html?univ
 
 ## Build your own universe
 
+To enable new scans, copy `.env.example` to `.env` at the repository root, fill in the local setting, and restart the server.
+
 Open [Scan text](http://127.0.0.1:8127/library.html). Choose **New universe**, then drop a TXT or Markdown file or paste a passage. A full English copy of *Alice’s Adventures in Wonderland* is included. [Sample text](examples/alice.txt)
 
 Open **Custom universes** to switch between your graphs. **Add text** preselects the current universe as the destination. You can append chapters, explicitly replace an existing chapter, pause and resume, or reuse completed batches. Text, progress and receipts live in IndexedDB in the browser profile and origin where you ran the scan. Use the same hostname and port when you return.

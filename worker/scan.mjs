@@ -1,12 +1,13 @@
 import {MODEL,OUTPUT,RETRY_OUTPUT,inputFor,bytes,extract,cost} from '../dist/studio/scan.mjs';
 
-export async function scanBatch(request){
+export async function scanBatch(request, key){
   const reply=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store'}});
   if(request.method!=='POST')return reply({error:'Use POST for scan requests.'},405);
   if(request.headers.get('origin') && request.headers.get('origin')!==new URL(request.url).origin)
     return reply({error:'Send scan requests from this site.'},403);
-  const key=request.headers.get('X-Ember-Key')?.trim();
-  if(!key || key.length>4096)return reply({error:'Enter your Meta API key for this scan.'},401);
+  if (!key) return reply({error:'Configure META_API_KEY in the local project’s .env file and restart the server.'},503);
+  if (request.headers.get('content-type')?.split(';')[0].trim() !== 'application/json')
+    return reply({error:'Send scan batches as JSON.'},415);
   let item;
   try{
     const text=await request.text();
@@ -26,7 +27,7 @@ export async function scanBatch(request){
   }catch{return reply({error:'The connection ended before a complete response arrived. Usage is unknown.'},502);}
   const receipt={model:MODEL,responseId:result.id||null,usage:result.usage||null,cost:cost(result.usage),priceVersion:'Meta standard 2026-12-02'};
   if(!upstream.ok){
-    const msg=upstream.status===401||upstream.status===403?'Meta did not accept this API key.':upstream.status===429?'Meta is rate-limiting requests.':'Meta returned HTTP '+upstream.status+'.';
+    const msg=upstream.status===401||upstream.status===403?'Meta rejected the local server credentials. Check .env and restart the server.':upstream.status===429?'Meta is rate-limiting requests.':'Meta returned HTTP '+upstream.status+'.';
     return reply({...receipt,error:msg,retryAfter:upstream.headers.get('retry-after')},upstream.status);
   }
   try{return reply({...receipt,...extract(result,item.target)});}
